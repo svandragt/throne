@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 """throne — X11 window rule daemon"""
 import fnmatch
 import os
@@ -16,7 +16,7 @@ except ImportError:
     try:
         import tomli as tomllib
     except ImportError:
-        print("Install tomli: uv add tomli  (or use Python 3.11+)", file=sys.stderr)
+        print("Install dependencies with make deps.", file=sys.stderr)
         sys.exit(1)
 
 from Xlib import X, display as xdisplay

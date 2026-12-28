@@ -4,23 +4,21 @@ Automatically applies window manager properties when applications open.
 
 ## Requirements
 
+```bash
+make deps
 ```
-uv add python-xlib tomli        # tomli only needed on Python < 3.11
-sudo apt install wmctrl xdotool x11-utils  # x11-utils provides xprop
-```
+
+On Debian and Ubuntu, this installs the Python packages and X11 tools through apt.
 
 ## Usage
 
 ```bash
-# Install config
-mkdir -p ~/.config/throne
-cp rules.example.toml ~/.config/throne/rules.toml
-
-# Run
-python throne.py
+make install
+make run
 ```
 
-To run on login, add to your session autostart (e.g. `~/.xprofile` or a systemd user service).
+`make install` copies Throne to `~/.local/bin/throne` and creates a rules file if you do not have one.
+To start Throne now and enable the systemd user service for future logins, run `make enable`.
 
 ## Identifying a window's class
 

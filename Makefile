@@ -9,11 +9,10 @@ help:
 	@echo "targets: deps, run, install, uninstall, enable, disable, reload"
 
 deps:
-	uv add python-xlib tomli
-	sudo apt-get install -y wmctrl xdotool x11-utils
+	sudo apt-get install -y python3-xlib python3-tomli wmctrl xdotool x11-utils
 
 run:
-	python3 throne.py
+	/usr/bin/python3 throne.py
 
 reload:
 	systemctl --user restart $(SERVICE)
@@ -27,8 +26,7 @@ install:
 		echo "$(CONFIG_FILE) already exists, skipping"; \
 	fi
 	@mkdir -p $(HOME)/.local/bin
-	@cp throne.py $(HOME)/.local/bin/throne
-	@chmod +x $(HOME)/.local/bin/throne
+	@install -m 755 throne.py $(HOME)/.local/bin/throne
 	@echo "Installed to ~/.local/bin/throne"
 
 enable: install
