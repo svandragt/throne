@@ -9,6 +9,8 @@ make deps
 ```
 
 On Debian and Ubuntu, this installs the Python packages and X11 tools through apt.
+On other distributions, install Xlib for `/usr/bin/python3` and install `wmctrl`,
+`xdotool` and `xprop`. Python versions earlier than 3.11 also need `tomli`.
 
 ## Usage
 
@@ -19,6 +21,8 @@ make run
 
 `make install` copies Throne to `~/.local/bin/throne` and creates a rules file if you do not have one.
 To start Throne now and enable the systemd user service for future logins, run `make enable`.
+To upgrade an existing user service, install the dependencies, copy the updated
+unit, and restart the service with `make deps && make enable && make reload`.
 
 ## Identifying a window's class
 
